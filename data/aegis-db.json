@@ -1,0 +1,230 @@
+{
+  "adminCredential": null,
+  "cameras": [
+    {
+      "id": "cam-1",
+      "code": "CAM-01",
+      "name": "North Gate Crosswalk",
+      "sector": "North Main Gate",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "mapX": 22,
+      "mapY": 20,
+      "status": "Streaming",
+      "lightingLux": 420,
+      "crowdLevel": "Moderate",
+      "aiTracking": true,
+      "nightVision": false,
+      "sirenActive": false,
+      "lastMotionAt": "2026-12-15T20:33:09.277Z"
+    },
+    {
+      "id": "cam-2",
+      "code": "CAM-02",
+      "name": "Central Library Plaza",
+      "sector": "Central Library Plaza",
+      "lat": 28.6145,
+      "lng": 77.2104,
+      "mapX": 48,
+      "mapY": 38,
+      "status": "Streaming",
+      "lightingLux": 510,
+      "crowdLevel": "High",
+      "aiTracking": true,
+      "nightVision": false,
+      "sirenActive": false,
+      "lastMotionAt": "2026-12-15T20:33:09.277Z"
+    },
+    {
+      "id": "cam-3",
+      "code": "CAM-03",
+      "name": "Hostel Block B Courtyard",
+      "sector": "Women Hostel Block B",
+      "lat": 28.6129,
+      "lng": 77.2082,
+      "mapX": 78,
+      "mapY": 28,
+      "status": "Streaming",
+      "lightingLux": 380,
+      "crowdLevel": "Low",
+      "aiTracking": true,
+      "nightVision": true,
+      "sirenActive": false,
+      "lastMotionAt": "2026-12-15T20:33:09.277Z"
+    },
+    {
+      "id": "cam-4",
+      "code": "CAM-04",
+      "name": "Campus Shuttle Transit Hub",
+      "sector": "Campus Transit Hub",
+      "lat": 28.6152,
+      "lng": 77.2116,
+      "mapX": 28,
+      "mapY": 74,
+      "status": "Streaming",
+      "lightingLux": 465,
+      "crowdLevel": "Moderate",
+      "aiTracking": true,
+      "nightVision": false,
+      "sirenActive": false,
+      "lastMotionAt": "2026-12-15T20:33:09.277Z"
+    }
+  ],
+  "patrolUnits": [
+    {
+      "id": "unit-1",
+      "callSign": "Shakti-01",
+      "officerName": "SI Kavita Rao",
+      "sector": "North Main Gate",
+      "lat": 28.6141,
+      "lng": 77.2093,
+      "mapX": 27,
+      "mapY": 26,
+      "status": "Patrolling",
+      "assignedAlertId": null,
+      "etaMinutes": 2
+    },
+    {
+      "id": "unit-2",
+      "callSign": "Durga-02",
+      "officerName": "Constable Meera Nair",
+      "sector": "Women Hostel Block B",
+      "lat": 28.6131,
+      "lng": 77.2085,
+      "mapX": 72,
+      "mapY": 34,
+      "status": "Available",
+      "assignedAlertId": null,
+      "etaMinutes": 3
+    },
+    {
+      "id": "unit-3",
+      "callSign": "Tejas-03",
+      "officerName": "ASI Ananya Verma",
+      "sector": "Campus Transit Hub",
+      "lat": 28.6149,
+      "lng": 77.2112,
+      "mapX": 35,
+      "mapY": 68,
+      "status": "Patrolling",
+      "assignedAlertId": null,
+      "etaMinutes": 2
+    }
+  ],
+  "safeZones": [
+    {
+      "id": "sz-1",
+      "name": "Main Gate Pink Police Booth",
+      "type": "Security Booth",
+      "sector": "North Main Gate",
+      "mapX": 20,
+      "mapY": 25,
+      "lightingScore": 96
+    },
+    {
+      "id": "sz-2",
+      "name": "Library 24/7 Safe Desk",
+      "type": "24/7 Safe Haven",
+      "sector": "Central Library Plaza",
+      "mapX": 52,
+      "mapY": 42,
+      "lightingScore": 98
+    },
+    {
+      "id": "sz-3",
+      "name": "Girls Hostel Warden Post",
+      "type": "Blue Light Tower",
+      "sector": "Women Hostel Block B",
+      "mapX": 82,
+      "mapY": 31,
+      "lightingScore": 94
+    },
+    {
+      "id": "sz-4",
+      "name": "Campus Infirmary & Triage",
+      "type": "Medical Desk",
+      "sector": "Science Lab Walkway",
+      "mapX": 64,
+      "mapY": 62,
+      "lightingScore": 92
+    }
+  ],
+  "alerts": [],
+  "incidents": [
+    {
+      "id": "inc-seed-1",
+      "caseId": "INC-2026-1041",
+      "category": "Poor Lighting",
+      "severity": "Medium",
+      "status": "Resolved",
+      "sector": "Science Lab Walkway",
+      "description": "Two pathway floodlights near the east engineering stairwell flickered out after 20:30, creating a dark corridor between parking and the main walkway.",
+      "occurredAt": "2026-12-13T20:33:09.277Z",
+      "anonymous": false,
+      "reporterName": "Priya Sharma",
+      "reporterContact": "priya.s@campus.edu",
+      "adminNote": "Campus maintenance replaced both LED drivers; illuminance verified at 390 lux.",
+      "createdAt": "2026-12-13T20:33:09.277Z",
+      "updatedAt": "2026-12-14T20:33:09.277Z"
+    },
+    {
+      "id": "inc-seed-2",
+      "caseId": "INC-2026-1048",
+      "category": "Suspicious Activity",
+      "severity": "High",
+      "status": "Patrol Dispatched",
+      "sector": "Campus Transit Hub",
+      "description": "Unregistered scooter idling near the shuttle waiting bay after evening classes, following students toward the footbridge.",
+      "occurredAt": "2026-12-15T16:33:09.277Z",
+      "anonymous": true,
+      "reporterName": "Anonymous",
+      "reporterContact": "",
+      "adminNote": "Unit Tejas-03 stationed at Transit Hub canopy and CAM-04 tracking activated.",
+      "createdAt": "2026-12-15T16:33:09.277Z",
+      "updatedAt": "2026-12-15T18:33:09.277Z"
+    }
+  ],
+  "trustedContacts": [
+    {
+      "id": "tc-1",
+      "name": "Women Helpline Desk (1091 / ICC)",
+      "relationship": "24/7 Campus & Police Control",
+      "phone": "1800-11-1091",
+      "email": "icc-safety@hersignal.edu.in",
+      "notifyBySms": true
+    },
+    {
+      "id": "tc-2",
+      "name": "Sunita Deshmukh",
+      "relationship": "Maa / Primary Guardian",
+      "phone": "+91 98201 44210",
+      "email": "sunita.deshmukh@example.in",
+      "notifyBySms": true
+    }
+  ],
+  "escorts": [
+    {
+      "id": "esc-1",
+      "ticketId": "ESC-402",
+      "requesterName": "Riya Kapoor",
+      "phone": "+91 98112 30491",
+      "fromSector": "Central Library Plaza",
+      "toSector": "Women Hostel Block B",
+      "scheduledTime": "21:45",
+      "status": "Assigned",
+      "assignedUnit": "Durga-02",
+      "createdAt": "2026-12-15T20:03:09.277Z"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "msg-1",
+      "name": "Dr. Meenakshi Iyer",
+      "email": "dean.studentwelfare@campus.edu",
+      "subject": "Hostel Night Escort Coverage Expansion",
+      "message": "Requesting two additional blue-light emergency intercom posts along the south sports complex path before final exams.",
+      "status": "Reviewed",
+      "createdAt": "2026-12-14T20:33:09.277Z"
+    }
+  ]
+}

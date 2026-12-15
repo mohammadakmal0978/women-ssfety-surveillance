@@ -1,0 +1,10 @@
+{
+  "name": "womengurd",
+  "description": "Real-time women safety surveillance, live GPS tracking, SOS panic alerts, incident reporting, and emergency dispatch control system.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
