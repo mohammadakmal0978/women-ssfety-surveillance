@@ -24,6 +24,7 @@ function AppShell() {
   const [overview, setOverview] = useState<DashboardOverview | null>(null);
   const [activeTicket, setActiveTicket] = useState<ActiveSosTicket | null>(null);
   const [codeModalOpen, setCodeModalOpen] = useState(false);
+  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
 
   const loadOverview = useCallback(async () => {
     try {
@@ -40,6 +41,12 @@ function AppShell() {
     void loadOverview();
   }, [loadOverview]);
 
+  useEffect(() => {
+    const onQuotaExceeded = () => setGmpQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
+  }, []);
+
   const handleNavigate = (section: AppSection, reportTab: 'reports' | 'drive' = 'reports') => {
     setReportInitialTab(reportTab);
     setActiveSection(section);
@@ -53,6 +60,29 @@ function AppShell() {
         onNavigate={handleNavigate}
         hasActiveSos={Boolean(activeTicket)}
       />
+
+      {gmpQuotaExceeded && (
+        <div
+          role="alert"
+          className="sticky top-0 z-40 border-b border-amber-300 bg-amber-50 px-4 py-2.5 text-xs text-amber-950"
+        >
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <p className="font-medium">
+              {lang === 'hi'
+                ? 'Google Maps डेमो API कुंजी का कोटा समाप्त हो गया है। निरंतर सेवा के लिए अपनी बिलिंग-सक्षम Google Cloud API कुंजी जोड़ें।'
+                : 'Google Maps Demo Key quota exceeded. Switch to a billing-enabled Google Cloud Maps API key for uninterrupted access.'}
+            </p>
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-2 text-amber-900 hover:text-amber-950"
+            >
+              {lang === 'hi' ? 'सेटअप गाइड देखें' : 'Resolve Quota Limit'}
+            </a>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1">
         {activeSection === 'home' && (

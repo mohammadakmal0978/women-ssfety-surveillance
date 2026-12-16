@@ -1,4 +1,4 @@
-import { ArrowRight, Code2, Eye, MapPin, Phone, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Code2, Compass, MapPin, Phone, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { MEDIA_ASSETS } from '../data/assets';
 import { LanguageToggle, useLanguage } from '../i18n/LanguageContext';
@@ -26,7 +26,6 @@ export function HomeView({
   const [escortImgFailed, setEscortImgFailed] = useState(false);
   const [commandImgFailed, setCommandImgFailed] = useState(false);
 
-  const activeCameras = overview?.stats.activeCameras ?? 4;
   const availableUnits = overview?.stats.availableUnits ?? 3;
   const avgEta = overview?.stats.avgResponseMinutes ?? 2.4;
   const resolvedIncidents = overview?.stats.resolvedIncidentsCount ?? 1;
@@ -55,8 +54,8 @@ export function HomeView({
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
                 {isHi
-                  ? 'HerSignal एक-टैप SOS पैनिक अलर्ट, लाइव GPS लोकेशन, WhatsApp परिवार अलर्ट, 24/7 CCTV निगरानी और शक्ति पैट्रोल डिस्पैच को एक सुरक्षित पोर्टल में जोड़ता है।'
-                  : 'HerSignal connects one-tap SOS panic triggers, live GPS coordinates, WhatsApp guardian sharing, monitored perimeter cameras, and Shakti patrol dispatch into one responsive safety system.'}
+                  ? 'HerSignal एक-टैप SOS पैनिक अलर्ट, तुरंत SMS व रिंग कॉल, सभी 28 राज्यों व 8 UT का लाइव GPS मानचित्र, कोलकाता सटीक सेक्टर कवरेज और शक्ति पैट्रोल डिस्पैच को एक सुरक्षित पोर्टल में जोड़ता है।'
+                  : 'HerSignal connects one-tap SOS panic triggers, direct SMS alert & ring-call dispatch, all-India live GPS mapping across 28 States & 8 UTs with Kolkata 12-zone precision, and Shakti patrol response.'}
               </p>
             </div>
 
@@ -76,7 +75,7 @@ export function HomeView({
                   onClick={() => onNavigate('surveillance')}
                   className="px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-900 text-slate-800 font-medium text-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {isHi ? 'लाइव GPS व कैमरे देखें' : 'View Live GPS & Cameras'}
+                  {isHi ? 'लाइव भारत GPS मानचित्र देखें' : 'View Live India GPS Map'}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -173,13 +172,13 @@ export function HomeView({
         <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <p className="text-xs font-medium text-slate-500">
-              {isHi ? 'निगरानी कैमरे' : 'Surveillance Nodes'}
+              {isHi ? 'संपूर्ण भारत GPS कवरेज' : 'All-India GPS Coverage'}
             </p>
             <p className="mt-2 text-2xl font-bold text-slate-950 font-mono tabular-nums">
-              {activeCameras} {isHi ? 'सक्रिय' : 'Active'}
+              28 + 8 UT
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              {isHi ? 'मुख्य गेट, लाइब्रेरी व मेट्रो स्टॉप' : 'Campus gates, library & transit stops'}
+              {isHi ? '4,000+ शहर व कोलकाता 12-जोन मैप' : '4,000+ cities & Kolkata 12-zone precision'}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-5">
@@ -228,8 +227,8 @@ export function HomeView({
           </h2>
           <p className="text-sm sm:text-base text-slate-600">
             {isHi
-              ? 'हर SOS अलर्ट, घटना रिपोर्ट और कैमरा फीड एक एकीकृत प्रणाली से जुड़ता है ताकि छात्राओं और नागरिकों को तुरंत सहायता मिले।'
-              : 'Every alert, report, and camera feed routes through a unified safety workflow so no signal is lost between commuters, students, and dispatchers.'}
+              ? 'हर SOS अलर्ट, SMS/रिंग कॉल और लाइव GPS पिन एक एकीकृत प्रणाली से जुड़ता है ताकि छात्राओं और नागरिकों को तुरंत सहायता मिले।'
+              : 'Every alert, SMS & ring trigger, and live GPS pin routes through a unified safety workflow so no signal is lost between commuters, students, and dispatchers.'}
           </p>
         </div>
 
@@ -312,15 +311,15 @@ export function HomeView({
           <article className="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between gap-6">
             <div className="space-y-3">
               <p className="text-xs font-medium text-slate-500">
-                {isHi ? '03. स्मार्ट निगरानी' : '03. Smart Surveillance'}
+                {isHi ? '03. कोलकाता व अखिल भारतीय मानचित्र' : '03. Kolkata & India Precision Map'}
               </p>
               <h3 className="text-xl font-semibold text-slate-950">
-                {isHi ? 'मल्टी-नोड CCTV व प्रकाश टेलीमेट्री' : 'Multi-node CCTV & lighting telemetry'}
+                {isHi ? 'कोलकाता 12-जोन और 4,000+ शहर GPS खोज' : 'Kolkata 12-zone & 4,000+ city GPS search'}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {isHi
-                  ? 'नाइट-विज़न फ़िल्टर, स्ट्रीट-लाइट लक्स रीडिंग, भीड़ स्तर और ट्रैकिंग बॉक्स के साथ मुख्य गेट व हॉस्टल कैमरों की जांच करें।'
-                  : 'Inspect perimeter camera streams with night-vision contrast enhancement, ambient lux readings, crowd density indicators, and anomaly framing.'}
+                  ? 'लालबाजार पुलिस मुख्यालय, पार्क स्ट्रीट, सॉल्ट लेक सेक्टर V, जादवपुर, न्यू टाउन व भारत के किसी भी कस्बे का सटीक मानचित्र देखें।'
+                  : 'Inspect Lalbazar HQ, Park Street, Salt Lake Sector V, Jadavpur, New Town, and search across all 28 States, 8 UTs, and 4,000+ Indian towns.'}
               </p>
             </div>
             <button
@@ -328,7 +327,7 @@ export function HomeView({
               onClick={() => onNavigate('surveillance')}
               className="text-sm font-semibold text-slate-900 hover:text-rose-700 inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Eye className="w-4 h-4" /> {isHi ? 'कैमरा ग्रिड देखें' : 'Inspect Camera Grid'}
+              <Compass className="w-4 h-4" /> {isHi ? 'कोलकाता व इंडिया मैप खोलें' : 'Explore India & Kolkata Map'}
             </button>
           </article>
 
@@ -410,7 +409,7 @@ export function HomeView({
               {!commandImgFailed ? (
                 <img
                   src={MEDIA_ASSETS.featureCommandCenter}
-                  alt="Campus safety dispatch center monitoring live GPS sector maps and perimeter camera grids"
+                  alt="Campus safety dispatch center monitoring live GPS sector maps and patrol units"
                   referrerPolicy="no-referrer"
                   onError={() => setCommandImgFailed(true)}
                   className="w-full h-full object-cover"
@@ -423,8 +422,8 @@ export function HomeView({
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent pointer-events-none" />
               <p className="absolute bottom-3 left-4 right-4 text-xs text-slate-100 font-medium">
                 {isHi
-                  ? 'एकीकृत नियंत्रण कक्ष · लाइव GPS व कैमरा समन्वय'
-                  : 'Unified Dispatch Center · Live GPS & Camera Coordination'}
+                  ? 'एकीकृत नियंत्रण कक्ष · लाइव GPS व पैट्रोल समन्वय'
+                  : 'Unified Dispatch Center · Live GPS & Patrol Coordination'}
               </p>
             </div>
             <div className="pt-1">

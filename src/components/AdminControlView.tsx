@@ -27,7 +27,7 @@ export function AdminControlView({ onGlobalRefresh }: AdminControlViewProps) {
   const [authLoading, setAuthLoading] = useState(true);
 
   const [overview, setOverview] = useState<AdminOverviewResponse | null>(null);
-  const [activeTab, setActiveTab] = useState<'alerts' | 'incidents' | 'cameras' | 'escorts' | 'messages'>(
+  const [activeTab, setActiveTab] = useState<'alerts' | 'incidents' | 'escorts' | 'messages'>(
     'alerts',
   );
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
@@ -175,26 +175,6 @@ export function AdminControlView({ onGlobalRefresh }: AdminControlViewProps) {
     }
   }
 
-  async function toggleCameraField(
-    id: string,
-    patch: { aiTracking?: boolean; nightVision?: boolean; sirenActive?: boolean; status?: string },
-  ) {
-    if (!token) return;
-    const res = await fetch(`/api/admin/cameras/${id}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(patch),
-    });
-    if (res.ok) {
-      setFeedback(isHi ? 'कैमरा सेटिंग्स सहेजी गईं।' : 'Surveillance camera settings saved.');
-      await fetchAdminOverview(token);
-      onGlobalRefresh();
-    }
-  }
-
   async function updateEscort(id: string, nextStatus: EscortStatus, assignedUnit: string) {
     if (!token) return;
     const res = await fetch(`/api/admin/escorts/${id}`, {
@@ -263,8 +243,8 @@ export function AdminControlView({ onGlobalRefresh }: AdminControlViewProps) {
                   ? 'डिस्पैच नियंत्रण लॉक करने के लिए अपना पहला एडमिन पासवर्ड सेट करें।'
                   : 'Set your first-run admin password to lock dispatch controls. It is hashed securely on the server.'
                 : isHi
-                  ? 'SOS अलर्ट, घटना समीक्षा और कैमरा सायरन प्रबंधित करने के लिए एडमिन पासवर्ड दर्ज करें।'
-                  : 'Enter the admin dispatch password to manage SOS alerts, incident triage, and camera sirens.'}
+                  ? 'SOS अलर्ट, घटना समीक्षा और एस्कॉर्ट डिस्पैच प्रबंधित करने के लिए एडमिन पासवर्ड दर्ज करें।'
+                  : 'Enter the admin dispatch password to manage SOS alerts, incident triage, and patrol escorts.'}
             </p>
           </div>
 
@@ -383,7 +363,6 @@ export function AdminControlView({ onGlobalRefresh }: AdminControlViewProps) {
           [
             ['alerts', `${isHi ? 'SOS कतार' : 'SOS Queue'} (${overview?.alerts.length ?? 0})`],
             ['incidents', `${isHi ? 'शिकायतें' : 'Incidents'} (${overview?.incidents.length ?? 0})`],
-            ['cameras', `${isHi ? 'कैमरा नोड्स' : 'Camera Nodes'} (${overview?.cameras.length ?? 0})`],
             ['escorts', `${isHi ? 'एस्कॉर्ट' : 'Escorts'} (${overview?.escorts.length ?? 0})`],
             ['messages', `${isHi ? 'संदेश' : 'Inquiries'} (${overview?.contacts.length ?? 0})`],
           ] as const
@@ -516,80 +495,6 @@ export function AdminControlView({ onGlobalRefresh }: AdminControlViewProps) {
                     ),
                   )}
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Camera & Remote Siren Control */}
-      {activeTab === 'cameras' && overview && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {overview.cameras.map((cam) => (
-            <div
-              key={cam.id}
-              className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-mono text-slate-500">{cam.code}</p>
-                  <h3 className="text-base font-semibold text-slate-950">{cam.name}</h3>
-                  <p className="text-xs text-slate-600">
-                    {cam.sector} · Lighting {cam.lightingLux} lx
-                  </p>
-                </div>
-                <span
-                  className={`text-xs font-semibold ${
-                    cam.status === 'Alerting' ? 'text-rose-700' : 'text-emerald-700'
-                  }`}
-                >
-                  {cam.status}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    void toggleCameraField(cam.id, { aiTracking: !cam.aiTracking })
-                  }
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
-                    cam.aiTracking
-                      ? 'bg-slate-950 text-white border-slate-950'
-                      : 'border-slate-300 text-slate-700'
-                  }`}
-                >
-                  Tracking: {cam.aiTracking ? 'On' : 'Off'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    void toggleCameraField(cam.id, { nightVision: !cam.nightVision })
-                  }
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
-                    cam.nightVision
-                      ? 'bg-slate-950 text-white border-slate-950'
-                      : 'border-slate-300 text-slate-700'
-                  }`}
-                >
-                  Night Vision: {cam.nightVision ? 'On' : 'Off'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    void toggleCameraField(cam.id, {
-                      sirenActive: !cam.sirenActive,
-                      status: !cam.sirenActive ? 'Alerting' : 'Streaming',
-                    })
-                  }
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
-                    cam.sirenActive
-                      ? 'bg-rose-600 text-white border-rose-600'
-                      : 'border-rose-300 text-rose-700 hover:bg-rose-50'
-                  }`}
-                >
-                  {cam.sirenActive ? 'Stop Sector Siren' : 'Trigger Sector Siren'}
-                </button>
               </div>
             </div>
           ))}

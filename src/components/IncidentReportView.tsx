@@ -134,8 +134,8 @@ export function IncidentReportView({ initialTab = 'reports' }: IncidentReportVie
           <p className="text-sm text-slate-600 max-w-2xl">
             {viewTab === 'drive'
               ? isHi
-                ? 'घटना के फोटो, ऑडियो और लॉग सीधे अपने Google Drive में सुरक्षित रखें।'
-                : 'Securely store incident logs, evidence files, and camera snapshots in your Google Drive.'
+                ? 'घटना के दस्तावेज़, ऑडियो और साक्ष्य फ़ाइलें सीधे अपने Google Drive में सुरक्षित रखें।'
+                : 'Securely store incident logs, audio recordings, and evidence files in your Google Drive.'
               : isHi
                 ? 'छेड़छाड़, पीछा करने, खराब स्ट्रीट लाइट या संदिग्ध गतिविधि की गुमनाम या नाम सहित रिपोर्ट दर्ज करें।'
                 : 'Log suspicious activity, eve-teasing, stalking, or poorly lit pathways. Receive a Case ID immediately and choose whether to remain anonymous.'}
@@ -174,22 +174,30 @@ export function IncidentReportView({ initialTab = 'reports' }: IncidentReportVie
           <div className="space-y-1 text-xs text-slate-600 leading-relaxed">
             <p className="font-semibold text-slate-950">
               {isHi
-                ? 'भारतीय कानूनी सहायता: Zero FIR व कैंपस ICC (POSH) अधिकार'
-                : 'Know Your Rights in India: Zero FIR & Campus ICC (POSH) Support'}
+                ? 'भारतीय कानूनी सहायता: Zero FIR, कोलकाता पुलिस (लालबाजार / विधाननगर) व ICC (POSH)'
+                : 'Know Your Rights: Zero FIR, Kolkata Police (Lalbazar / Bidhannagar) & Campus ICC'}
             </p>
             <p>
               {isHi
-                ? 'आप घटना क्षेत्र की परवाह किए बिना भारत के किसी भी पुलिस स्टेशन में Zero FIR दर्ज करा सकती हैं। ऑनलाइन उत्पीड़न या स्टॉकिंग की शिकायत cybercrime.gov.in या 1930 पर करें।'
-                : 'You can file a Zero FIR at any police station across India regardless of jurisdiction. Campus complaints can also escalate to the Internal Complaints Committee (ICC), and cyber stalking can be reported at 1930.'}
+                ? 'आप घटना क्षेत्र की परवाह किए बिना कोलकाता या भारत के किसी भी थाने (जैसे लालबाजार महिला प्रकोष्ठ, पार्क स्ट्रीट, सॉल्ट लेक सेक्टर V, जादवपुर) में Zero FIR दर्ज करा सकती हैं। तत्काल पुलिस सहायता के लिए 100 / 112 और साइबर शिकायत के लिए 1930 डायल करें।'
+                : 'File a Zero FIR at any police station across India regardless of jurisdiction — in Kolkata via Lalbazar Women Grievance Cell, Park Street PS, Salt Lake Electronics Complex PS, or Jadavpur PS. Dial 100 / 112 for urgent police dispatch or 1930 for cyber harassment.'}
             </p>
           </div>
         </div>
-        <a
-          href="tel:1930"
-          className="px-3.5 py-2 rounded-xl border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-900 whitespace-nowrap shrink-0"
-        >
-          {isHi ? 'साइबर हेल्पलाइन 1930' : 'Cyber Helpline: 1930'}
-        </a>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="tel:100"
+            className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-xs font-semibold text-white whitespace-nowrap"
+          >
+            {isHi ? 'कोलकाता पुलिस 100' : 'Police Control: 100'}
+          </a>
+          <a
+            href="tel:1930"
+            className="px-3.5 py-2 rounded-xl border border-slate-300 hover:border-slate-900 text-xs font-semibold text-slate-900 whitespace-nowrap"
+          >
+            {isHi ? 'साइबर हेल्पलाइन 1930' : 'Cyber Helpline: 1930'}
+          </a>
+        </div>
       </div>
 
       {viewTab === 'drive' ? (

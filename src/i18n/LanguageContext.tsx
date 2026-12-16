@@ -90,11 +90,11 @@ export const INDIAN_HELPLINES = [
   },
   {
     id: 'campus',
-    labelEn: 'Campus Women Safety & ICC Desk',
-    labelHi: 'कैंपस महिला सुरक्षा व ICC डेस्क',
-    number: '1800-11-1091',
-    locationEn: 'Main Gate Pink Booth · Ground Floor',
-    locationHi: 'मेन गेट पिंक बूथ · भूतल',
+    labelEn: 'Campus & Kolkata Police Control',
+    labelHi: 'कैंपस व कोलकाता पुलिस नियंत्रण',
+    number: '100',
+    locationEn: 'Lalbazar / Local Police Control Room · 1800-11-1091',
+    locationHi: 'लालबाजार / स्थानीय पुलिस नियंत्रण कक्ष · 1800-11-1091',
   },
 ];
 
@@ -116,19 +116,45 @@ export function formatIstDateTime(isoOrDate: string): string {
   }
 }
 
+export function buildEmergencyAlertMessage(params: {
+  lat: number;
+  lng: number;
+  sector: string;
+  alertCode?: string;
+  note?: string;
+  lang?: AppLanguage;
+}): string {
+  const mapUrl = `https://maps.google.com/?q=${params.lat},${params.lng}`;
+  const extra = params.note?.trim() ? `\nNote: ${params.note.trim()}` : '';
+  return params.lang === 'hi'
+    ? `आपातकालीन SOS मदद चाहिए!${params.alertCode ? ` (${params.alertCode})` : ''}\nस्थान: ${params.sector}${extra}\nलाइव GPS लोकेशन: ${mapUrl}\nकृपया तुरंत कॉल करें या 112 / 1091 पर संपर्क करें।`
+    : `URGENT SOS ALERT${params.alertCode ? ` (${params.alertCode})` : ''} — I need immediate help.\nLocation: ${params.sector}${extra}\nLive GPS: ${mapUrl}\nPlease ring back or call 112 / 1091 immediately.`;
+}
+
 export function buildWhatsAppShareUrl(params: {
   lat: number;
   lng: number;
   sector: string;
   alertCode?: string;
+  note?: string;
   lang?: AppLanguage;
 }): string {
-  const mapUrl = `https://maps.google.com/?q=${params.lat},${params.lng}`;
-  const text =
-    params.lang === 'hi'
-      ? `आपातकालीन SOS मदद चाहिए!${params.alertCode ? ` (${params.alertCode})` : ''}\nस्थान: ${params.sector}\nलाइव GPS लोकेशन: ${mapUrl}\nकृपया तुरंत संपर्क करें या 112 / 1091 पर कॉल करें।`
-      : `URGENT SOS ALERT${params.alertCode ? ` (${params.alertCode})` : ''} — I need immediate assistance.\nSector: ${params.sector}\nLive GPS Location: ${mapUrl}\nPlease reach out or dial 112 / 1091 immediately.`;
+  const text = buildEmergencyAlertMessage(params);
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+export function buildSmsShareUrl(params: {
+  phone: string;
+  lat: number;
+  lng: number;
+  sector: string;
+  alertCode?: string;
+  note?: string;
+  lang?: AppLanguage;
+}): string {
+  const cleanPhone = params.phone.replace(/[^\d+]/g, '');
+  const text = buildEmergencyAlertMessage(params);
+  return `sms:${cleanPhone}?body=${encodeURIComponent(text)}`;
 }
 
 interface LanguageContextValue {

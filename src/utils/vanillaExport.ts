@@ -25,7 +25,7 @@ export const VANILLA_HTML_CODE = `<!DOCTYPE html>
         <p class="kicker">Women Safety Surveillance · Real-Time Campus Dispatch</p>
         <h1>Immediate protection and smart campus surveillance.</h1>
         <p class="subtitle">
-          One-tap SOS panic triggers, live GPS coordinates, perimeter camera monitoring,
+          One-tap SOS panic triggers, live GPS coordinates, SMS &amp; ring alerts,
           and verified patrol dispatch in one coordinated safety portal.
         </p>
         <div class="hero-actions">
@@ -46,39 +46,39 @@ export const VANILLA_HTML_CODE = `<!DOCTYPE html>
     </section>
 
     <section id="about" class="section">
-      <h2>About the Surveillance System</h2>
+      <h2>About the Safety System</h2>
       <div class="grid-3">
         <article class="card">
           <h3>01. GPS Panic Alert</h3>
-          <p>Broadcasts live latitude/longitude and notifies trusted guardians and patrol units.</p>
+          <p>Broadcasts live latitude/longitude and notifies trusted guardians by SMS and ring call.</p>
         </article>
         <article class="card">
-          <h3>02. Live Surveillance</h3>
-          <p>Monitors campus entry gates, library walkways, and hostels with night-vision contrast.</p>
+          <h3>02. Live India &amp; Kolkata GPS</h3>
+          <p>Monitors Shakti patrol units, Pink Police Booths, and 28 States + 8 UTs across India.</p>
         </article>
         <article class="card">
           <h3>03. Incident &amp; Admin Control</h3>
-          <p>Logs anonymous or named reports with case IDs and officer triage workflows.</p>
+          <p>Logs anonymous or named reports with case IDs and Zero-FIR guidance.</p>
         </article>
       </div>
     </section>
 
     <section id="surveillance" class="section">
-      <h2>Live Surveillance &amp; Patrol Map</h2>
+      <h2>Live Patrol &amp; Safe Zone Dispatch</h2>
       <div class="grid-2">
-        <div class="camera-card">
-          <div class="cam-header">
-            <span class="mono">CAM-01 · North Main Gate</span>
-            <span class="status-live">Streaming</span>
+        <div class="patrol-card">
+          <div class="patrol-header">
+            <span class="mono">Shakti-01 · Lalbazar / Park Street (Kolkata)</span>
+            <span class="status-live">Patrolling</span>
           </div>
-          <p>Illuminance: 420 lx · Crowd: Moderate</p>
+          <p>Pink Booth Coverage: Active · ETA: 2 min</p>
         </div>
-        <div class="camera-card">
-          <div class="cam-header">
-            <span class="mono">CAM-02 · Central Library Plaza</span>
-            <span class="status-live">Streaming</span>
+        <div class="patrol-card">
+          <div class="patrol-header">
+            <span class="mono">Durga-02 · Salt Lake Sector V (Kolkata)</span>
+            <span class="status-live">Available</span>
           </div>
-          <p>Illuminance: 510 lx · Crowd: High</p>
+          <p>Pink Booth Coverage: Active · ETA: 3 min</p>
         </div>
       </div>
     </section>
@@ -299,14 +299,14 @@ button,
   gap: 1rem;
 }
 
-.camera-card {
+.patrol-card {
   background: #0f172a;
   color: #f8fafc;
   border-radius: 14px;
   padding: 1.5rem;
 }
 
-.cam-header {
+.patrol-header {
   display: flex;
   justify-content: space-between;
   margin-bottom: 0.75rem;

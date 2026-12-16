@@ -568,6 +568,7 @@ export async function createApiApp(): Promise<express.Express> {
     const sector = cleanString(req.body?.sector, 80) || 'Central Library Plaza';
     const reporterName = cleanString(req.body?.reporterName, 80) || 'Campus User';
     const phone = cleanString(req.body?.phone, 32) || 'Not provided';
+    const targetAlertPhone = cleanString(req.body?.targetAlertPhone, 32);
     const note = cleanString(req.body?.note, 280);
 
     const fallback = CAMPUS_SECTORS[sector] ?? CAMPUS_SECTORS['Central Library Plaza'];
@@ -588,7 +589,10 @@ export async function createApiApp(): Promise<express.Express> {
     const receiptToken = crypto.randomBytes(20).toString('hex');
     const code = `SOS-${Math.floor(1000 + Math.random() * 9000)}`;
     const timestamp = nowIso();
-    const notifiedGuardians = dbState.trustedContacts.map((c) => `${c.name} (${c.phone})`);
+    const guardianEntries = dbState.trustedContacts.map((c) => `${c.name} (${c.phone})`);
+    const notifiedGuardians = targetAlertPhone
+      ? [`Direct SMS & Ring Target (${targetAlertPhone})`, ...guardianEntries]
+      : guardianEntries;
 
     const newAlert: StoredSosAlert = {
       id: crypto.randomUUID(),
