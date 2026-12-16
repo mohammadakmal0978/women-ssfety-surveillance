@@ -541,6 +541,18 @@ export async function createApiApp(): Promise<express.Express> {
     res.json({ ok: true, service: 'HerSignal API' });
   });
 
+  app.get('/api/maps-config', (_req, res) => {
+    const rawKey = (
+      process.env.VITE_GOOGLE_MAPS_API_KEY ||
+      process.env.GOOGLE_MAPS_API_KEY ||
+      ''
+    ).trim();
+    const apiKey =
+      rawKey && !rawKey.startsWith('MY_') && !rawKey.includes('PLACEHOLDER') ? rawKey : '';
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ apiKey });
+  });
+
   app.get('/api/dashboard/overview', (_req, res) => {
     stepPatrolUnits();
     const activeAlerts = dbState.alerts
