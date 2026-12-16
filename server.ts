@@ -26,6 +26,16 @@ import type {
 
 dotenv.config();
 
+// Ensure Vite middleware (createViteServer) sees VITE_GOOGLE_MAPS_API_KEY when AI Studio injects GOOGLE_MAPS_API_KEY
+const runtimeMapsKey = (
+  process.env.VITE_GOOGLE_MAPS_API_KEY ||
+  process.env.GOOGLE_MAPS_API_KEY ||
+  ''
+).trim();
+if (runtimeMapsKey && !runtimeMapsKey.startsWith('MY_') && !runtimeMapsKey.includes('PLACEHOLDER')) {
+  process.env.VITE_GOOGLE_MAPS_API_KEY = runtimeMapsKey;
+}
+
 interface StoredSosAlert extends SosAlert {
   receiptTokenHash: string;
 }

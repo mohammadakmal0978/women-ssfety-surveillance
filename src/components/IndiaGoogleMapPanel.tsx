@@ -2175,7 +2175,7 @@ export function IndiaGoogleMapPanel(props: IndiaGoogleMapPanelProps) {
   const [apiKey, setApiKey] = useState<string>(() => readBuildTimeMapsKey());
   const [checkingKey, setCheckingKey] = useState<boolean>(() => !readBuildTimeMapsKey());
 
-  const fetchRuntimeMapsConfig = useCallback(async () => {
+  const fetchRuntimeMapsConfig = useCallback(async (allowRetry = true) => {
     setCheckingKey(true);
     try {
       const res = await fetch('/api/maps-config', { cache: 'no-store' });
@@ -2184,27 +2184,50 @@ export function IndiaGoogleMapPanel(props: IndiaGoogleMapPanelProps) {
         const key = (data.apiKey ?? '').trim();
         if (key) {
           setApiKey(key);
+          setCheckingKey(false);
+          return;
         }
       }
+      if (allowRetry) {
+        await new Promise((r) => setTimeout(r, 600));
+        await fetchRuntimeMapsConfig(false);
+        return;
+      }
     } catch {
-      // Transient fetch error ignored; fallback coordinate map remains active
-    } finally {
-      setCheckingKey(false);
+      if (allowRetry) {
+        await new Promise((r) => setTimeout(r, 600));
+        await fetchRuntimeMapsConfig(false);
+        return;
+      }
     }
+    setCheckingKey(false);
   }, []);
 
   useEffect(() => {
     if (!apiKey) {
-      void fetchRuntimeMapsConfig();
+      void fetchRuntimeMapsConfig(true);
     }
   }, [apiKey, fetchRuntimeMapsConfig]);
+
+  if (!apiKey && checkingKey) {
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-2">
+        <p className="text-sm font-semibold text-slate-900">
+          {isHi ? 'भारत का लाइव Google मानचित्र लोड हो रहा है...' : 'Loading Live Interactive Map of India...'}
+        </p>
+        <p className="text-xs text-slate-500">
+          {isHi ? '28 राज्य, 8 केंद्र शासित प्रदेश व कोलकाता 12-ज़ोन तैयार किए जा रहे हैं' : 'Initializing 28 States, 8 Union Territories & Kolkata 12-Zone Precision'}
+        </p>
+      </div>
+    );
+  }
 
   if (!apiKey) {
     return (
       <IndiaFallbackCoordinateWorkspace
         {...props}
         checkingKey={checkingKey}
-        onRetryKeyCheck={() => void fetchRuntimeMapsConfig()}
+        onRetryKeyCheck={() => void fetchRuntimeMapsConfig(false)}
       />
     );
   }
